@@ -12,6 +12,19 @@ from sqlalchemy.orm import Session
 from models import Alarm, Base, Device, Interface, engine, get_session
 
 Base.metadata.create_all(engine)
+from sqlalchemy import text as _text
+with engine.begin() as _conn:
+    _conn.execute(_text("""
+        CREATE TABLE IF NOT EXISTS if_stat (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            device_id INTEGER NOT NULL REFERENCES device(id) ON DELETE CASCADE,
+            if_index INTEGER NOT NULL,
+            ifname TEXT NOT NULL,
+            oper_status INTEGER NOT NULL,
+            in_octets INTEGER NOT NULL,
+            collected_at TEXT NOT NULL
+        )
+    """))
 
 app = FastAPI(title="Device Manager")
 log = logging.getLogger("api")
