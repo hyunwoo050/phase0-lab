@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pyjwt
+pyasn1==0.4.8
+pysnmp==4.4.12
+prometheus-client
+pytest
+httpx
+pysnmp-mibs
